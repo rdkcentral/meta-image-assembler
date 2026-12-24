@@ -1,7 +1,7 @@
 #
 # LAYER_CONF_VERSION is increased each time build/conf/bblayers.conf
 # changes incompatibly
-LCONF_VERSION = "6"
+LCONF_VERSION = "7"
 
 BBPATH = "${TOPDIR}"
 BBFILES ?= ""
@@ -60,6 +60,7 @@ BBLAYERS =+ "${@d.getVar('MANIFEST_PATH_RDK_SKY') if d.getVar('MW_LAYER_BUILD_TY
 BBLAYERS =+ "${@d.getVar('MANIFEST_PATH_META_MIXIN') if d.getVar('MW_LAYER_BUILD_TYPE') == 'MW_DEV' and d.getVar('MANIFEST_PATH_META_MIXIN') is not None and  os.path.isfile(d.getVar('MANIFEST_PATH_META_MIXIN') + '/conf/layer.conf')  else ''}"
 BBLAYERS =+ "${@d.getVar('MANIFEST_PATH_META_CLANG') if d.getVar('MW_LAYER_BUILD_TYPE') == 'MW_DEV' and d.getVar('MANIFEST_PATH_META_CLANG') is not None and  os.path.isfile(d.getVar('MANIFEST_PATH_META_CLANG') + '/conf/layer.conf')  else ''}"
 BBLAYERS =+ "${@d.getVar('MANIFEST_PATH_META_RDK_BLUETOOTH') if d.getVar('MW_LAYER_BUILD_TYPE') == 'MW_DEV' and d.getVar('MANIFEST_PATH_META_RDK_BLUETOOTH') is not None and os.path.isfile(d.getVar('MANIFEST_PATH_META_RDK_BLUETOOTH') + '/conf/layer.conf') else ''}"
+BBLAYERS =+ "${@d.getVar('MANIFEST_PATH_RDK_WIRELESS_CONNECTIVITY') if d.getVar('MW_LAYER_BUILD_TYPE') == 'MW_DEV' and d.getVar('MANIFEST_PATH_RDK_WIRELESS_CONNECTIVITY') is not None and  os.path.isfile(d.getVar('MANIFEST_PATH_RDK_WIRELESS_CONNECTIVITY') + '/conf/layer.conf')  else ''}"
 
 # Middleware layers: restricted/proprietary
 BBLAYERS =+ " \
